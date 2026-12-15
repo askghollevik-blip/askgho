@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoomies</title>
+<meta name="claude:search" content="Zoomies is a virtual dog game for the phone. You pick one of eleven breeds, name your dog, and keep it fed, happy, walked and busy with brain games, while a 30, 60 and 90-day report shows what owning a real dog takes. Night-sky look with a drawn dog in the middle and big buttons below.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zoomies">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#111a2e;--card2:#1b2b4d;--ink:#fff;--muted:#9aa4b5;--gold:#ffc94a;--teal:#2ec4b6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
+body{font:16px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#main{height:100%;display:flex;flex-direction:column;align-items:center;max-width:520px;margin:0 auto;padding:8px 10px 10px}
+#screen{margin:auto 0;width:min(100%,47vh,480px);aspect-ratio:1;display:block;touch-action:none;flex:none;border-radius:50%}
+.controls{width:100%;padding-top:12px;min-height:0;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;padding:8px 4px;
+  border:0;border-radius:20px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.tile:active,.row:active,.btn:active{transform:scale(.97);background:var(--card2)}
+.tile .lab{font-weight:700;font-size:15px;line-height:1.15}
+.tile .sub{font-size:12.5px;color:var(--muted);line-height:1.2;min-height:15px}
+.tile .dots{font-size:22px;line-height:40px;color:var(--gold);letter-spacing:2px}
+.ico{flex:none;display:block}
+.pad{display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr;gap:8px;align-content:start}
+.btn{min-height:56px;border:0;border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer;padding:0 12px}
+.btn.primary{background:var(--teal);color:#04201d}
+.btn.arrow{font-size:20px}
+.btn.wide{width:100%;min-height:60px}
+.btn.danger{background:#ff5252;color:#fff}
+.walk{display:flex;flex-direction:column;gap:10px}
+.note{grid-column:1/-1;margin:6px 4px 0;color:var(--muted);font-size:14px;text-align:center}
+#sheet{position:fixed;inset:0;overflow-y:auto;background:#0b1426;
+  padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 12px)}
+.sheet-head{position:sticky;top:-6px;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 0 10px;background:#0b1426;max-width:520px;margin:0 auto}
+.sheet-head h1{margin:0;font-size:24px;line-height:1.1;color:var(--gold);font-weight:800}
+.icon-back{min-height:48px;width:48px;padding:0;font-size:30px;line-height:1;background:transparent;color:var(--gold)}
+.list{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 14px;border:0;border-radius:20px;background:#14213d;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.row .txt{display:flex;flex-direction:column}
+.row .lab{font-weight:700;font-size:17px}
+.row .sub{color:#c9d2e3;font-size:14.5px}
+.namebox{max-width:520px;margin:12px auto 0;display:flex;flex-direction:column;gap:12px}
+.namepic{width:180px;height:180px;align-self:center;border-radius:50%}
+.namebox p{text-align:center;margin:0 0 4px;color:var(--muted)}
+.namebox input{font:inherit;font-size:24px;font-weight:700;padding:14px 16px;border-radius:16px;border:2px solid var(--card2);background:var(--card);color:var(--ink);-webkit-user-select:text;user-select:text}
+.namebox input:focus{outline:none;border-color:var(--teal)}
+#dialog{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+#dialog[hidden],#sheet[hidden],#main[hidden],#err[hidden]{display:none}
+.card{background:#14213d;border-radius:24px;padding:22px;max-width:360px;width:100%}
+.card p{margin:0 0 18px;font-size:18px;font-weight:700;text-align:center}
+.dlg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#err{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:#5c1a1a;color:#fff;padding:10px 14px;border-radius:14px;font-size:14px;z-index:9}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tile:active,.row:active,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="main">
+  <canvas id="screen" aria-label="Your dog"></canvas>
+  <div id="controls" class="controls"></div>
+</div>
+<div id="sheet" hidden></div>
+<div id="dialog" hidden></div>
+<div id="err" hidden></div>
+<script src="runtime.js?v=mxp4vao3"></script>
+<script src="game.js?v=mxp4vao3"></script>
+<script src="app.js?v=mxp4vao3"></script>
+</body>
+</html>
